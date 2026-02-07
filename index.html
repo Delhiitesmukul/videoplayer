@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>StreamVault - Premium Secure Platform</title>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="authScreen" class="auth-overlay">
+      <div class="auth-card">
+        <h1>StreamVault</h1>
+        <p>Secure Content Management</p>
+        <input type="email" id="emailInput" class="auth-input" placeholder="Email (admin@example.com)" />
+        <input type="password" id="passkeyInput" class="auth-input" placeholder="Access Code" />
+        <button id="loginBtn" class="auth-btn">Authorize Access</button>
+        <div id="authError" class="error-msg"></div>
+      </div>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="mainContent" class="hidden">
+      <header>
+        <h2 id="platformLogo">StreamVault</h2>
+        <div class="header-right">
+          <span id="userNameDisplay" style="margin-right: 1.5rem; opacity: 0.7;"></span>
+          <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <!-- User Library -->
+      <main id="userLibrary" class="dashboard hidden">
+        <div class="dashboard-header">
+          <h3>My Secure Library</h3>
+          <p style="color: var(--text-dim); margin-top: 0.5rem;">Only content assigned to you is visible here.</p>
+        </div>
+        <div id="videoGrid" class="video-grid"></div>
+      </main>
+
+      <!-- Admin Dashboard -->
+      <main id="adminPanel" class="admin-view hidden">
+        <div class="admin-header">
+          <h3>Administrative Oversight</h3>
+        </div>
+        <div class="stats-grid">
+          <div class="stats-card">
+            <h4>Global Video Statistics</h4>
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th>Video</th>
+                  <th>Play Count</th>
+                </tr>
+              </thead>
+              <tbody id="globalStatsTable"></tbody>
+            </table>
+          </div>
+          <div class="stats-card">
+            <h4>User Playback Metrics</h4>
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Video</th>
+                  <th>Plays</th>
+                  <th>Duration (m)</th>
+                </tr>
+              </thead>
+              <tbody id="userStatsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Player Overlay -->
+    <div id="playerOverlay" class="player-overlay hidden">
+      <button id="closePlayer" class="close-player">&times;</button>
+      <div id="playerContainer" class="player-container">
+        <div id="watermark" class="player-watermark"></div>
+        <video id="videoElement" playsinline crossorigin="anonymous"></video>
+        <div class="player-controls">
+          <div class="progress-bar-container" id="progressBar">
+            <div class="progress-bar-fill" id="progressFill"></div>
+          </div>
+          <div class="controls-main">
+            <div class="controls-left">
+              <button class="control-btn" id="playPauseBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" id="pauseIcon" style="display:none;">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </button>
+              <div class="time-display">
+                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+              </div>
+            </div>
+            <div class="controls-right">
+              <button class="control-btn" id="muteBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" id="volumeUpIcon">
+                  <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                </svg>
+              </button>
+              <button class="control-btn" id="fullscreenBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
